@@ -1,0 +1,9 @@
+[project]
+name = "filings-analyst"
+version = "0.1.0"
+description = "LLM extraction and Q&A over SEC filings, with evaluation built in"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

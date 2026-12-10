@@ -7,14 +7,15 @@ Three levels, mirroring the table in a filing:
 """
 
 from datetime import date
-from typing import Literal, Optional
+from typing import Literal
+
 from pydantic import BaseModel, model_validator
 
 
 class ReportedFigure(BaseModel):  # one CELL of the table
-    value: Optional[float]
+    value: float | None
     reported_unit: Literal["ones", "thousands", "millions", "billions"]
-    source_quote: Optional[str]
+    source_quote: str | None
 
     @model_validator(mode="after")
     def number_needs_evidence(self):

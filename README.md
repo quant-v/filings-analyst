@@ -1,5 +1,5 @@
 # filings-analyst
-
+![CI](https://github.com/quant-v/filings-analyst/actions/workflows/ci.yml/badge.svg)
 Extracts financial statements from SEC filings with Claude, then verifies every number in code.
 
 **Status:** income statement extraction works end to end on a real 10-K excerpt, with three

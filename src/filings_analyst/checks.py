@@ -46,14 +46,15 @@ def check_identity(period, tol: float) -> bool | None:
     revenue, cogs, gross_profit = values
     return abs(revenue - cogs - gross_profit) <= tol
 
-def find_header_years(text:str)-> tuple[list[str], int] | None:
+
+def find_header_years(text: str) -> tuple[list[str], int] | None:
     """Find the header line and return a list of years in order and the line index of the years.
 
     Returns:
         List of years as strings and index of the years, or None if no header is found.
     """
     lines = text.splitlines()
-    
+
     for i, line in enumerate(lines):
         tokens = line.split()
         count = 0
@@ -64,33 +65,36 @@ def find_header_years(text:str)-> tuple[list[str], int] | None:
             return tokens, i
     return None
 
+
 def find_label_line(text: str, header_line: int, label: str) -> str | None:
-    """ Begins searching after header_line and Finds the first line containing the label and returns it. If not found, returns None. """
+    """Begins searching after header_line and Finds the first line containing the label and returns it. If not found, returns None."""
     lines = text.splitlines()
-    for line in lines[header_line + 1:]:  # Start searching after the header line
+    for line in lines[header_line + 1 :]:  # Start searching after the header line
         if label in line:
             return line
     return None
 
+
 def parse_value(token: str) -> float | None:
-    """Parse a token as a float, handling commas and parentheses for negatives. Returns None if the token is not a valid number. Strips , and $ """
-    EM_DASH = "\u2014"   # —
+    """Parse a token as a float, handling commas and parentheses for negatives. Returns None if the token is not a valid number. Strips , and $"""
+    EM_DASH = "\u2014"  # —
     if token == EM_DASH:
         return 0
-    token = token.replace(",","")
-    token = token.replace("$","")
+    token = token.replace(",", "")
+    token = token.replace("$", "")
     multiplier = 1
     if "(" in token:
         multiplier = -1
     token = token.replace("(", "")
     token = token.replace(")", "")
-    try: 
+    try:
         return multiplier * float(token)
     except ValueError:
         return None
 
+
 def check_column(text: str, label: str, year: str, value: float) -> bool | None:
-    """ Find the header and get the year's index. If the year isn't there, return None.
+    """Find the header and get the year's index. If the year isn't there, return None.
     Find the label's line and parse its numbers, keeping dashes as placeholders. If the label isn't found, or the count doesn't match the header, return None.
     Skips standalone '$'
     Limitation of label appearing twice, find label line only takes first appearance
@@ -105,7 +109,7 @@ def check_column(text: str, label: str, year: str, value: float) -> bool | None:
         return None  # Label not found
     parsed = []
     for token in label_line.split(label)[1].split():
-        if token == '$':
+        if token == "$":
             continue
         parsed_token = parse_value(token)
         if parsed_token is None:

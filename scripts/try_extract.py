@@ -9,8 +9,14 @@ stmt = extract_income_statement(text)
 
 print(stmt.company_name)
 for period in stmt.periods:
-    print(period.fiscal_year, period.fiscal_period,
-          "revenue:", period.revenue.value, period.revenue.reported_unit,
-          "| quote:", period.revenue.source_quote)
+    print(
+        period.fiscal_year,
+        period.fiscal_period,
+        "revenue:",
+        period.revenue.value,
+        period.revenue.reported_unit,
+        "| quote:",
+        period.revenue.source_quote,
+    )
 
-print(stmt.model_dump_json(indent=2))   # the full structured result as JSON
+print(stmt.model_dump_json(indent=2))  # the full structured result as JSON

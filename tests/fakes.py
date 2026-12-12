@@ -18,7 +18,9 @@ class FakeClient:
     """Stands in for anthropic.Anthropic(). Only client.messages.parse(...) is implemented."""
 
     def __init__(self, response=None, error=None):
-        self.messages = self  # so client.messages.parse(...) resolves to self.parse(...)
+        self.messages = (
+            self  # so client.messages.parse(...) resolves to self.parse(...)
+        )
         self._response = response
         self._error = error
         self.calls = []  # the keyword arguments of every parse() call, in order
@@ -30,7 +32,9 @@ class FakeClient:
         return self._response
 
 
-def fake_response(parsed_output, stop_reason="end_turn", input_tokens=1943, output_tokens=1728):
+def fake_response(
+    parsed_output, stop_reason="end_turn", input_tokens=1943, output_tokens=1728
+):
     """A response shaped like the SDK's: .parsed_output, .stop_reason, .usage."""
     return SimpleNamespace(
         parsed_output=parsed_output,
@@ -53,9 +57,13 @@ def tesla_statement() -> IncomeStatement:
                 fiscal_period="FY",
                 period_end_date=date(2025, 12, 31),
                 revenue=fig(94827.0, "Total revenues 94,827 97,690 96,773"),
-                cost_of_goods_sold=fig(77733.0, "Total cost of revenues 77,733 80,240 79,113"),
+                cost_of_goods_sold=fig(
+                    77733.0, "Total cost of revenues 77,733 80,240 79,113"
+                ),
                 gross_profit=fig(17094.0, "Gross profit 17,094 17,450 17,660"),
-                operating_income=fig(4355.0, "Income from operations 4,355 7,076 8,891"),
+                operating_income=fig(
+                    4355.0, "Income from operations 4,355 7,076 8,891"
+                ),
                 net_income=fig(3855.0, "Net income 3,855 7,153 14,974"),
             )
         ],

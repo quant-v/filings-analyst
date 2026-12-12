@@ -49,19 +49,20 @@ def extract_income_statement(
         client = anthropic.Anthropic()
     try:
         response = client.messages.parse(
-        model=model,
-        max_tokens=max_tokens,
-        messages=[{"role": "user",
-                "content": PROMPT + filing_text}],
-        output_format=IncomeStatement,
+            model=model,
+            max_tokens=max_tokens,
+            messages=[{"role": "user", "content": PROMPT + filing_text}],
+            output_format=IncomeStatement,
         )
     except ValidationError as err:
         raise ExtractionError(f"output failed validation: {err}") from err
-    print(f"input_tokens={response.usage.input_tokens} "
-      f"output_tokens={response.usage.output_tokens}")
-    if response.stop_reason in ["max_tokens","refusal"]:
+    print(
+        f"input_tokens={response.usage.input_tokens} "
+        f"output_tokens={response.usage.output_tokens}"
+    )
+    if response.stop_reason in ["max_tokens", "refusal"]:
         raise ExtractionError(
-        f"model stopped early: stop_reason={response.stop_reason}, max_tokens={max_tokens}"
+            f"model stopped early: stop_reason={response.stop_reason}, max_tokens={max_tokens}"
         )
     if response.parsed_output is None:
         raise ExtractionError(f"no parsed output (stop_reason={response.stop_reason})")

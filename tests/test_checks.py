@@ -6,7 +6,12 @@ Write one test per case. Each case below caught (or would catch) a real bug.
 from datetime import date
 from pathlib import Path
 
-from filings_analyst.checks import check_figure, check_identity, parse_value, check_column
+from filings_analyst.checks import (
+    check_figure,
+    check_identity,
+    parse_value,
+    check_column,
+)
 from filings_analyst.schema import Period, ReportedFigure
 
 TESLA = (
@@ -18,6 +23,7 @@ def fig(v):
     return ReportedFigure(
         value=v, reported_unit="millions", source_quote=None if v is None else "test"
     )
+
 
 SAMPLE = """2025   2024   2023
 Total revenues   94,827   97,690   96,773
@@ -37,6 +43,7 @@ Restructuring and other  (1)  —   351   (338)"""
 SAMPLE_DOLLAR = """2025   2024   2023
 Total revenues   94,827   $97,690   96,773
 """
+
 
 def make_period(revenue=94827, cogs=77733, gross_profit=17094):
     return Period(
@@ -98,59 +105,80 @@ def test_figure_negative_passes():
 def test_missing_figure_fails():
     assert check_figure("Goodwill", 100.0, TESLA) is False
 
+
 def test_em_dash_is_zero():
     assert parse_value("\u2014") == 0.0
+
 
 def test_comma_thousands():
     assert parse_value("94,827") == 94827.0
 
+
 def test_plain_number():
     assert parse_value("351") == 351.0
+
 
 def test_parenthesis_negative():
     assert parse_value("(338)") == -338.0
 
+
 def test_parenthesis_with_comma():
     assert parse_value("(1,234)") == -1234.0
+
 
 def test_hyphen_negative():
     assert parse_value("-338") == -338.0
 
+
 def test_word_returns_none():
     assert parse_value("Total") is None
+
 
 def test_empty_string_returns_none():
     assert parse_value("") is None
 
+
 def test_footnote_marker_known_limitation():
     assert parse_value("(1)") == -1.0
 
+
 def test_swapped_columns():
-    assert check_column(SAMPLE, 'Total revenues', '2025', 97690) is False
+    assert check_column(SAMPLE, "Total revenues", "2025", 97690) is False
+
 
 def test_label_not_found():
-    assert check_column(SAMPLE, 'Net income', '2025', 97690) is None
+    assert check_column(SAMPLE, "Net income", "2025", 97690) is None
+
 
 def test_correct_value_passes():
-    assert check_column(SAMPLE, 'Total revenues', '2025', 94827) is True
+    assert check_column(SAMPLE, "Total revenues", "2025", 94827) is True
+
 
 def test_no_header():
-    assert check_column(SAMPLE_NO_YEAR, 'Total revenues','2025', 94827) is None
+    assert check_column(SAMPLE_NO_YEAR, "Total revenues", "2025", 94827) is None
+
 
 def test_unparseable_token():
-    assert check_column(SAMPLE_UNPARSABLE, 'Total revenues','2025', 94827) is None
+    assert check_column(SAMPLE_UNPARSABLE, "Total revenues", "2025", 94827) is None
+
 
 def test_count_mismatch():
-    assert check_column(SAMPLE_FOOTNOTE, 'Restructuring and other', '2025' , 94827) is None
+    assert (
+        check_column(SAMPLE_FOOTNOTE, "Restructuring and other", "2025", 94827) is None
+    )
+
 
 def test_year_not_in_header():
-    assert check_column(SAMPLE, 'Total revenues', '2022', 94827) is None
+    assert check_column(SAMPLE, "Total revenues", "2022", 94827) is None
+
 
 def test_dash_with_none_value_fails():
-    assert check_column(SAMPLE, "Restructuring and other", "2025", None) is False 
+    assert check_column(SAMPLE, "Restructuring and other", "2025", None) is False
+
 
 def test_dollar_sign_line_passes():
     assert check_column(TESLA, "Automotive sales", "2025", 65821) is True
 
+
 def test_dollar_sign_number_passes():
-    assert check_column(SAMPLE_DOLLAR,'Total revenues', "2024", 97690) is True
+    assert check_column(SAMPLE_DOLLAR, "Total revenues", "2024", 97690) is True

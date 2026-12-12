@@ -2,7 +2,6 @@
 
 import anthropic
 import pytest
-from pydantic import ValidationError
 from fakes import (
     FakeClient,
     connection_error,
@@ -10,6 +9,8 @@ from fakes import (
     tesla_statement,
     validation_error,
 )
+from pydantic import ValidationError
+
 from filings_analyst.extract import ExtractionError, extract_income_statement
 
 

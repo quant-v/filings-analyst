@@ -7,16 +7,16 @@ from datetime import date
 from pathlib import Path
 
 from filings_analyst.checks import (
+    check_column,
     check_figure,
     check_identity,
     parse_value,
-    check_column,
 )
 from filings_analyst.schema import Period, ReportedFigure
 
 TESLA = (
     Path(__file__).parent.parent / "data/samples/tesla_fy2025_income_statement.txt"
-).read_text()
+).read_text(encoding="utf-8")
 
 
 def fig(v):
@@ -182,3 +182,6 @@ def test_dollar_sign_line_passes():
 
 def test_dollar_sign_number_passes():
     assert check_column(SAMPLE_DOLLAR, "Total revenues", "2024", 97690) is True
+
+def test_em_dash_line_in_tesla_file():
+    assert check_column(TESLA, "Restructuring and other", "2023", 0) is True

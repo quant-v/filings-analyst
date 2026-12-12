@@ -65,7 +65,7 @@ def extract_income_statement(
         f"input_tokens={response.usage.input_tokens} "
         f"output_tokens={response.usage.output_tokens}"
     )
-    if response.stop_reason in ["max_tokens", "refusal"]:
+    if response.stop_reason in ("max_tokens", "refusal"):
         raise ExtractionError(
             f"model stopped early: stop_reason={response.stop_reason}, max_tokens={max_tokens}"
         )

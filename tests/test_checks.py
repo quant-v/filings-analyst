@@ -183,5 +183,6 @@ def test_dollar_sign_line_passes():
 def test_dollar_sign_number_passes():
     assert check_column(SAMPLE_DOLLAR, "Total revenues", "2024", 97690) is True
 
+
 def test_em_dash_line_in_tesla_file():
     assert check_column(TESLA, "Restructuring and other", "2023", 0) is True

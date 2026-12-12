@@ -4,7 +4,9 @@ from pathlib import Path
 
 from filings_analyst.extract import extract_income_statement
 
-text = Path("data/samples/tesla_fy2025_income_statement.txt").read_text(encoding="utf-8")
+text = Path("data/samples/tesla_fy2025_income_statement.txt").read_text(
+    encoding="utf-8"
+)
 stmt = extract_income_statement(text)
 
 print(stmt.company_name)

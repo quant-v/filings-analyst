@@ -1,0 +1,9 @@
+# Runs ruff on the staged files before every `git commit`.
+# One-time setup: pip install pre-commit, then pre-commit install
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format

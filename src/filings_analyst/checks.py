@@ -93,6 +93,7 @@ def check_column(text: str, label: str, year: str, value: float) -> bool | None:
     """ Find the header and get the year's index. If the year isn't there, return None.
     Find the label's line and parse its numbers, keeping dashes as placeholders. If the label isn't found, or the count doesn't match the header, return None.
     Skips standalone '$'
+    Limitation of label appearing twice, find label line only takes first appearance
     Compare the number at that index to the extracted value: True or False.
     """
     header_years = find_header_years(text)

@@ -6,7 +6,7 @@ Write one test per case. Each case below caught (or would catch) a real bug.
 from datetime import date
 from pathlib import Path
 
-from filings_analyst.checks import check_figure, check_identity, parse_value
+from filings_analyst.checks import check_figure, check_identity, parse_value, check_column
 from filings_analyst.schema import Period, ReportedFigure
 
 TESLA = (
@@ -19,6 +19,20 @@ def fig(v):
         value=v, reported_unit="millions", source_quote=None if v is None else "test"
     )
 
+SAMPLE = """2025   2024   2023
+Total revenues   94,827   97,690   96,773
+Restructuring and other   —   351   (338)"""
+
+SAMPLE_NO_YEAR = """Total revenues   94,827   97,690   96,773
+Restructuring and other   —   351   (338)"""
+
+SAMPLE_UNPARSABLE = """2025   2024   2023
+Total revenues   n/a   97,690   96,773
+Restructuring and other  —   351   (338)"""
+
+SAMPLE_FOOTNOTE = """2025   2024   2023
+Total revenues   n/a   97,690   96,773
+Restructuring and other  (1)  —   351   (338)"""
 
 def make_period(revenue=94827, cogs=77733, gross_profit=17094):
     return Period(
@@ -106,3 +120,27 @@ def test_empty_string_returns_none():
 
 def test_footnote_marker_known_limitation():
     assert parse_value("(1)") == -1.0
+
+def test_swapped_columns():
+    assert check_column(SAMPLE, 'Total revenues', '2025', 97690) is False
+
+def test_label_not_found():
+    assert check_column(SAMPLE, 'Net income', '2025', 97690) is None
+
+def test_correct_value_passes():
+    assert check_column(SAMPLE, 'Total revenues', '2025', 94827) is True
+
+def test_no_header():
+    assert check_column(SAMPLE_NO_YEAR, 'Total revenues','2025', 94827) is None
+
+def test_unparseable_token():
+    assert check_column(SAMPLE_UNPARSABLE, 'Total revenues','2025', 94827) is None
+
+def test_count_mismatch():
+    assert check_column(SAMPLE_FOOTNOTE, 'Restructuring and other', '2025' , 94827) is None
+
+def test_year_not_in_header():
+    assert check_column(SAMPLE, 'Total revenues', '2022', 94827) is None
+
+def test_dash_with_none_value_fails():
+    assert check_column(SAMPLE, "Restructuring and other", "2025", None) is False

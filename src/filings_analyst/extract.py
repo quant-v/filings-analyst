@@ -54,8 +54,13 @@ def extract_income_statement(
             messages=[{"role": "user", "content": PROMPT + filing_text}],
             output_format=IncomeStatement,
         )
+    # Convert only output problems into ExtractionError. API errors (auth, network,
+    # rate limits) pass through on purpose, so callers can tell "bad output" apart
+    # from "the call failed".
     except ValidationError as err:
         raise ExtractionError(f"output failed validation: {err}") from err
+    # Log usage before the checks below, so a truncated or refused response is
+    # still measured (that is when knowing how close we got to max_tokens matters)
     print(
         f"input_tokens={response.usage.input_tokens} "
         f"output_tokens={response.usage.output_tokens}"

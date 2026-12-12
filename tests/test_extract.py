@@ -35,7 +35,21 @@ def test_truncated_response_raises():
     mock_client = FakeClient(
         response=fake_response(parsed_output=None, stop_reason="max_tokens")
     )
-    with pytest.raises(ExtractionError, match="model stopped early"):
+    with pytest.raises(
+        ExtractionError, match="model stopped early: stop_reason=max_tokens"
+    ):
+        extract_income_statement(filing_text="mock filing text", client=mock_client)
+
+
+def test_refusal_response_raises():
+    # A response with parsed_output=None and stop_reason="refusal".
+    # Assert it raises ExtractionError (use pytest.raises).
+    mock_client = FakeClient(
+        response=fake_response(parsed_output=None, stop_reason="refusal")
+    )
+    with pytest.raises(
+        ExtractionError, match="model stopped early: stop_reason=refusal"
+    ):
         extract_income_statement(filing_text="mock filing text", client=mock_client)
 
 

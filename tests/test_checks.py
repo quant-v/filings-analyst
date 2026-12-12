@@ -34,6 +34,10 @@ SAMPLE_FOOTNOTE = """2025   2024   2023
 Total revenues   n/a   97,690   96,773
 Restructuring and other  (1)  —   351   (338)"""
 
+SAMPLE_DOLLAR = """2025   2024   2023
+Total revenues   94,827   $97,690   96,773
+"""
+
 def make_period(revenue=94827, cogs=77733, gross_profit=17094):
     return Period(
         fiscal_year=2025,
@@ -143,4 +147,10 @@ def test_year_not_in_header():
     assert check_column(SAMPLE, 'Total revenues', '2022', 94827) is None
 
 def test_dash_with_none_value_fails():
-    assert check_column(SAMPLE, "Restructuring and other", "2025", None) is False
+    assert check_column(SAMPLE, "Restructuring and other", "2025", None) is False 
+
+def test_dollar_sign_line_passes():
+    assert check_column(TESLA, "Automotive sales", "2025", 65821) is True
+
+def test_dollar_sign_number_passes():
+    assert check_column(SAMPLE_DOLLAR,'Total revenues', "2024", 97690) is True

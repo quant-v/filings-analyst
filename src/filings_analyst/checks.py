@@ -73,11 +73,12 @@ def find_label_line(text: str, header_line: int, label: str) -> str | None:
     return None
 
 def parse_value(token: str) -> float | None:
-    """Parse a token as a float, handling commas and parentheses for negatives. Returns None if the token is not a valid number."""
+    """Parse a token as a float, handling commas and parentheses for negatives. Returns None if the token is not a valid number. Strips , and $ """
     EM_DASH = "\u2014"   # —
     if token == EM_DASH:
         return 0
     token = token.replace(",","")
+    token = token.replace("$","")
     multiplier = 1
     if "(" in token:
         multiplier = -1
@@ -91,6 +92,7 @@ def parse_value(token: str) -> float | None:
 def check_column(text: str, label: str, year: str, value: float) -> bool | None:
     """ Find the header and get the year's index. If the year isn't there, return None.
     Find the label's line and parse its numbers, keeping dashes as placeholders. If the label isn't found, or the count doesn't match the header, return None.
+    Skips standalone '$'
     Compare the number at that index to the extracted value: True or False.
     """
     header_years = find_header_years(text)
@@ -102,6 +104,8 @@ def check_column(text: str, label: str, year: str, value: float) -> bool | None:
         return None  # Label not found
     parsed = []
     for token in label_line.split(label)[1].split():
+        if token == '$':
+            continue
         parsed_token = parse_value(token)
         if parsed_token is None:
             return None

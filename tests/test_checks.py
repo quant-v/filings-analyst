@@ -54,7 +54,7 @@ def make_period(revenue=94827, cogs=77733, gross_profit=17094):
         cost_of_goods_sold=fig(cogs),
         gross_profit=fig(gross_profit),
         operating_income=fig(4355),
-        net_income=fig(3855),
+        net_income=fig(3794),
     )
 
 
@@ -186,3 +186,12 @@ def test_dollar_sign_number_passes():
 
 def test_em_dash_line_in_tesla_file():
     assert check_column(TESLA, "Restructuring and other", "2023", 0) is True
+
+
+def test_net_income_attributable_line():
+    assert (
+        check_column(
+            TESLA, "Net income attributable to common stockholders", "2025", 3794
+        )
+        is True
+    )

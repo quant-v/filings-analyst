@@ -32,7 +32,7 @@ checks.py                       deterministic checks against the filing text
 ### 1. Extraction (`extract.py`)
 
 `extract_income_statement(filing_text)` returns an `IncomeStatement`: for each fiscal period,
-revenue, cost of revenue, gross profit, operating income and net income. Every figure has a
+revenue, cost of revenue, gross profit, operating income and net income attributable to common stockholders. Every figure has a
 value, a reported unit and a `source_quote`, and the schema rejects any value without a quote.
 
 Failures are split by cause, so callers can respond correctly:

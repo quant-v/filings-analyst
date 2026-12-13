@@ -64,7 +64,10 @@ def tesla_statement() -> IncomeStatement:
                 operating_income=fig(
                     4355.0, "Income from operations 4,355 7,076 8,891"
                 ),
-                net_income=fig(3855.0, "Net income 3,855 7,153 14,974"),
+                net_income=fig(
+                    3794.0,
+                    "Net income attributable to common stockholders $ 3,794 $ 7,091 $ 14,997",
+                ),
             )
         ],
     )
